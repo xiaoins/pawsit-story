@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>爪伴 PawSit · 滚动叙事原型</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <canvas id="gl"></canvas>
+
+  <div id="boot" aria-hidden="true">
+    <div class="boot-brand">爪伴 <i>PawSit</i></div>
+    <div class="boot-bar"><b></b></div>
+  </div>
+
+  <div class="overlay">
+    <header class="topbar">
+      <div class="brand">爪伴 <span>PawSit</span></div>
+      <button id="enter-app" type="button">进入系统</button>
+    </header>
+
+    <nav class="dots" id="dots" aria-hidden="true">
+      <i class="on"></i><i></i><i></i><i></i><i></i>
+    </nav>
+
+    <section class="chapter" id="ch0">
+      <p class="kicker">PAWSIT · 社区宠物寄养</p>
+      <h1>出差三天，<br />谁来喂它？</h1>
+      <p class="sub">预约上门喂养或社区寄养，把心放回肚子里。</p>
+    </section>
+
+    <section class="chapter" id="ch1">
+      <p class="kicker">01 · 上门</p>
+      <h1>把钥匙，<br />交给我们。</h1>
+      <p class="sub">认证喂养师准时上门，全程定位签到、拍照记录。</p>
+    </section>
+
+    <section class="chapter" id="ch2">
+      <p class="kicker">02 · 档案</p>
+      <h1>它在窗台，<br />等你回家。</h1>
+      <p class="sub">每只宠物都有专属档案：口味、习惯、小脾气，都记得。</p>
+    </section>
+
+    <section class="chapter" id="ch3">
+      <p class="kicker">03 · 记录</p>
+      <h1>每一次添粮，<br />都有迹可循。</h1>
+      <p class="sub">换水、添粮、铲屎、陪玩，逐条打卡，自动生成日报。</p>
+    </section>
+
+    <section class="chapter" id="ch4">
+      <p class="kicker">04 · 归家</p>
+      <h1>回到家，<br />它更黏你了。</h1>
+      <p class="sub">服务结束自动结算，评价、记录、账单一站留存。</p>
+    </section>
+
+    <aside class="card" id="card-profile">
+      <p class="kicker">宠物档案</p>
+      <h3>咪咪</h3>
+      <p class="muted">英短蓝猫 · 2 岁 · 已绝育</p>
+      <div class="row"><span>喂食</span><b>每日 2 次 · 每次 40g</b></div>
+      <div class="row"><span>偏好</span><b>冻干 &gt; 罐头</b></div>
+      <div class="row"><span>备注</span><b>怕生，先放粮再互动</b></div>
+    </aside>
+
+    <aside class="card" id="card-checkin">
+      <p class="kicker">服务接单</p>
+      <h3>王姐已接单</h3>
+      <p class="muted">认证喂养师 · 已完成 312 单</p>
+      <div class="row"><span>09:00</span><b>定位签到 · 已到达</b></div>
+      <div class="row"><span>09:02</span><b>换水 · 完成</b></div>
+      <div class="row"><span>范围</span><b>3km 内 · 每日可约</b></div>
+    </aside>
+
+    <aside class="card" id="card-record">
+      <p class="kicker">喂养记录</p>
+      <h3>今日 3 条</h3>
+      <p class="muted">自动生成日报 · 推送主人</p>
+      <div class="row"><span>09:05</span><b>添粮 40g</b></div>
+      <div class="row"><span>09:10</span><b>铲屎 · 已清理</b></div>
+      <div class="row"><span>09:12</span><b>陪玩 10 分钟</b></div>
+      <div class="row"><span>照片</span><b>已上传 4 张</b></div>
+    </aside>
+
+    <aside class="card" id="card-review">
+      <p class="kicker">服务评价</p>
+      <h3>★★★★★ <span class="score">5.0</span></h3>
+      <p class="muted">主人 · 3 小时前</p>
+      <p class="quote">“比我自己喂得还仔细，每天都有照片和视频，出差完全安心了。”</p>
+    </aside>
+
+    <div class="hint" id="hint">向下滚动 · SCROLL</div>
+  </div>
+
+  <div class="endbg" id="endbg">
+  <div class="stage" id="endbg-stage">
+    <img class="art" src="/assets/end-bg.png" alt="" />
+    <img class="art flowers" id="endbg-flowers" src="/assets/end-bg.png" alt="" aria-hidden="true" />
+    <canvas class="fx" id="endbg-fx" aria-hidden="true"></canvas>
+  </div>
+</div>
+  <div class="glow" id="glow"></div>
+  <div class="iris" id="iris"></div>
+
+  <div class="end" id="end">
+    <p class="kicker">爪伴 PAWSIT</p>
+    <h2>把下个假期，<br />交给爪伴。</h2>
+    <p class="sub">社区宠物寄养 · 上门喂养 · 全程记录</p>
+    <div class="row">
+      <button class="btn" data-role="owner" type="button">立即预约（宠物主人）</button>
+      <button class="btn ghost" data-role="sitter" type="button">我是服务人员</button>
+    </div>
+    <p class="tiny">管理员端建设中 · 按角色进入宠主端 / 护理师端</p>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="scroll-space" id="scroll"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
