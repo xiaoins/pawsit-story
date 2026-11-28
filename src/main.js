@@ -302,7 +302,9 @@ q('#enter-app').addEventListener('click', () => {
   window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' })
 })
 
-const appBase = (import.meta.env.VITE_APP_URL || 'http://localhost:5180').replace(/\/$/, '')
+const appBase = (import.meta.env.VITE_APP_URL
+  || (import.meta.env.DEV ? 'http://localhost:5180' : 'https://pawsit-app.pages.dev')
+).replace(/\/$/, '')
 const appRoutes = {
   owner: `${appBase}/#/home`,
   sitter: `${appBase}/#/sitter`,
