@@ -4,6 +4,8 @@ PawSit 社区宠物寄养平台的官方网站。使用 **Three.js + WebGL + GSA
 
 - 技术栈：Vite + Three.js + GSAP + 原生 CSS
 - 开发端口：`5173`
+- 线上地址：<https://xiaoins.top>
+- 业务系统：<https://app.xiaoins.top>
 - 业务系统：<https://github.com/xiaoins/pawsit-app>
 - 后端服务：<https://github.com/xiaoins/pawsit-backend>
 
@@ -25,8 +27,8 @@ PawSit 社区宠物寄养平台的官方网站。使用 **Three.js + WebGL + GSA
 
 - 全屏 WebGL 场景 + 滚动章节（`ch0`–`ch4`），GSAP ScrollTrigger 驱动镜头、卡片与文案转场
 - 顶部「进入系统」与结束页两个 CTA：
-  - 立即预约（宠物主人）→ `http://localhost:5180/#/home`
-  - 我是服务人员 → `http://localhost:5180/#/sitter`
+  - 立即预约（宠物主人）→ `https://app.xiaoins.top/#/home`
+  - 我是服务人员 → `https://app.xiaoins.top/#/sitter`
 - 业务系统未登录时会自动跳转登录页，并按角色进入对应端
 - 页面包含启动加载动画、滚动提示与响应式布局
 
