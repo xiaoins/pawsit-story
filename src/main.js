@@ -303,7 +303,7 @@ q('#enter-app').addEventListener('click', () => {
 })
 
 const appBase = (import.meta.env.VITE_APP_URL
-  || (import.meta.env.DEV ? 'http://localhost:5180' : 'https://app.xiaoins.top')
+  || (import.meta.env.DEV ? 'http://localhost:5180' : 'https://pawsitapp.xiaoins.top')
 ).replace(/\/$/, '')
 const appRoutes = {
   owner: `${appBase}/#/home`,
